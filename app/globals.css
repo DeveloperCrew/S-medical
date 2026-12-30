@@ -1,0 +1,18 @@
+@import "./_styles/care.css";
+@import "./_styles/visit.css";
+@import "./_styles/dialogs.css";
+@import "./_styles/base.css";
+@import "./_styles/header.css";
+@import "./_styles/hero.css";
+@import "./_styles/pharmacy.css";
+@import "./_styles/products.css";
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

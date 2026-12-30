@@ -1,0 +1,246 @@
+.bar nav .mobile-only {
+  display: none;
+}
+@media (max-width: 1060px) {
+  .bar nav.visible > a.mobile-only {
+    display: block;
+  }
+  .bar nav.visible > a.menu-book {
+    display: flex;
+  }
+}
+@media (max-width: 1160px) {
+  .bar nav {
+    gap: 14px;
+  }
+  .bar {
+    gap: 16px;
+  }
+}
+@media (max-width: 414px) {
+  .bar {
+    gap: 8px;
+    padding-inline: 12px;
+  }
+  .brand {
+    font-size: 18px;
+    gap: 6px;
+  }
+}
+@media (max-width: 350px) {
+  .bar .brand {
+    font-size: 15px;
+  }
+  .actions {
+    gap: 6px;
+  }
+  .brand img {
+    width: 20px;
+    height: 20px;
+  }
+}
+.specials .frame img {
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  padding: 22px;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.tabs button {
+  border: 1px solid var(--line);
+  padding: 9px 14px;
+  border-radius: 30px;
+  font-size: 15px;
+}
+.tabs button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.specials {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.specials.packs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.packs .card-body p {
+  padding-top: 0;
+}
+.specials .frame {
+  height: clamp(190px, 18vw, 280px);
+  background: #f5f4f0;
+}
+.specials .card-body {
+  padding-top: 16px;
+}
+.specials h3 {
+  font-size: 19px;
+  margin: 6px 0 18px;
+}
+.specials .card-bottom {
+  margin-top: auto;
+  font-size: 19px;
+}
+.sheet .packshot {
+  height: 160px;
+  object-fit: contain;
+  margin: 0 auto 20px;
+}
+.sheet .eyebrow {
+  max-width: calc(100% - 36px);
+}
+.sheet .lines strong {
+  text-align: right;
+  max-width: 65%;
+  overflow-wrap: anywhere;
+}
+.sheet > small {
+  margin-top: 12px;
+}
+.scan {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 40px;
+  align-items: center;
+  font:
+    400 16px/1.55 Roboto,
+    system-ui,
+    "Segoe UI",
+    Devanagari,
+    sans-serif;
+}
+.scan img {
+  background: white;
+  border-radius: 12px;
+  padding: 12px;
+  height: auto;
+}
+.scan h2 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+}
+.scan ol {
+  list-style: decimal;
+  margin-top: 14px;
+  padding-left: 20px;
+}
+.scan li + li {
+  margin-top: 4px;
+}
+.scan-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  min-height: 44px;
+  padding: 0 21px;
+  border-radius: 22px;
+  font-size: 15px;
+  font-weight: 600;
+  color: white;
+  background: #0a7d43;
+  transition: background 0.15s;
+}
+.scan-link:hover {
+  background: #066335;
+}
+.scan-link svg {
+  stroke-width: 1.8;
+}
+.scan p {
+  color: var(--grey);
+  font-size: 14px;
+  margin-top: 10px;
+}
+.scan p a {
+  text-decoration: underline;
+}
+@media (max-width: 860px) {
+  .scan {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .scan img {
+    justify-self: center;
+  }
+}
+.specials h3 {
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.location {
+  margin-top: var(--space);
+}
+.location-grid {
+  grid-template-columns: 1.3fr 1fr;
+}
+.map {
+  aspect-ratio: auto;
+  min-height: 350px;
+}
+.address {
+  align-content: center;
+}
+.questions summary .arrow {
+  margin-left: auto;
+}
+@media (max-width: 1060px) {
+  .specials {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 809px) {
+  .specials {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .specials h3 {
+    font-size: 16px;
+  }
+  .specials .frame {
+    height: clamp(125px, 36vw, 240px);
+  }
+  .specials .frame img {
+    padding: 12px;
+  }
+  .specials .card-body {
+    padding: 10px 4px 4px;
+  }
+  .specials .card-bottom {
+    padding-top: 10px;
+    font-size: 16px;
+  }
+  .specials .arrow {
+    width: 32px;
+    height: 32px;
+  }
+  .tabs button {
+    font-size: 14px;
+    padding: 8px 10px;
+  }
+  .location-grid {
+    grid-template-columns: 1fr;
+  }
+  .map {
+    min-height: 230px;
+  }
+  .visit-panel .section-heading {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 600px) {
+  .specials.packs {
+    grid-template-columns: 1fr;
+  }
+  .map {
+    flex-direction: column;
+  }
+  .sheet h3 {
+    font-size: 21px;
+  }
+}
