@@ -1,86 +1,10 @@
-import { useEffect, useRef, useState } from "react";
-import { ArrowRight, X } from "lucide-react";
-import { byId, lists, price, shop, whatsapp, type Product } from "../_data/shop";
-import { Action, Arrow, Heading, useSite } from "./shared";
-
-const collections = {
-  ...lists,
-  packs: [
-    "cadbury-bournvita-chocolate-nutrition-drink-jar-1-kg",
-    "johnson-s-baby-oil-500-ml",
-    "accu-chek-active-blood-glucometer-and-10-test-strips",
-  ],
-};
-export function Essentials() {
-  const { category, t, inspect, productsUrl } = useSite();
-  const [list, setList] = useState<keyof typeof collections>("popular");
-  const notes = [
-    t(
-      "₹45.80 per 100 g, compared with ₹64 in the 200 g jar.",
-      "प्रति 100 ग्राम ₹45.80, जबकि 200 ग्राम के जार में ₹64।",
-    ),
-    t(
-      "₹89 per 100 ml, compared with ₹150 in the 100 ml bottle.",
-      "प्रति 100 मिली ₹89, जबकि 100 मिली की बोतल में ₹150।",
-    ),
-    t(
-      "For home checks. Includes 10 test strips.",
-      "घर पर जाँच के लिए। साथ में 10 टेस्ट स्ट्रिप्स।",
-    ),
-  ];
-  const groups = {
-    popular: t("Everyday essentials", "रोज़मर्रा की ज़रूरतें"),
-    pain: t("Pain relief and first aid", "दर्द से राहत और प्राथमिक उपचार"),
-    daily: t("Daily care", "दैनिक देखभाल"),
-    packs: t("Pack highlights", "खास पैक"),
-  };
-  return (
-    <section id="essentials" className="wrap space">
-      <Heading
-        label={t("Featured products", "चुनिंदा उत्पाद")}
-        title={groups[list]}
-      >
-        <a className="text-link" href={productsUrl()}>
-          {t("View all products", "सभी उत्पाद देखें")} <ArrowRight size={18} />
-        </a>
-      </Heading>
-      <div className="tabs">
-        {(Object.keys(groups) as (keyof typeof collections)[]).map((k) => (
-          <button key={k} aria-pressed={list === k} onClick={() => setList(k)}>
-            {groups[k]}
-          </button>
-        ))}
-      </div>
-      <div
-        className={list === "packs" ? "grid specials packs" : "grid specials"}
-      >
-        {collections[list].map((id, index) => {
-          const p = byId.get(id)!;
-          return (
-            <article key={id} className="specialty">
-              <div className="frame">
-                <img loading="lazy" src={p.img} alt="" />
-              </div>
-              <div className="card-body">
-                <small>{category(p.slug)}</small>
-                <h3 lang="en">{p.name}</h3>
-                {list === "packs" && <p>{notes[index]}</p>}
-                <button
-                  className="card-bottom"
-                  aria-label={p.name + " " + price(p.price)}
-                  onClick={() => inspect(p)}
-                >
-                  <strong>{price(p.price)}</strong>
-                  <Arrow />
-                </button>
-              </div>
-            </article>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
+import { useEffect, useRef } from "react";
+import { X } from "lucide-react";
+import { type Product, price } from "../_data/catalogue";
+import { shop } from "../_data/shop";
+import { marathiForms } from "../_data/languages";
+import { Action } from "./shared";
+import { useSite } from "./site-context";
 
 export function ProductDetails({
   product: p,
@@ -89,7 +13,7 @@ export function ProductDetails({
   product: Product;
   close: () => void;
 }) {
-  const { t, category } = useSite();
+  const { t, category, lang, whatsapp } = useSite();
   const ref = useRef<HTMLDialogElement>(null);
   const dragStart = useRef<number | null>(null);
   useEffect(() => {
@@ -122,13 +46,11 @@ export function ProductDetails({
     ref.current?.style.removeProperty("transform");
   }
 
-  const message =
-    t(
-      `Hello ${shop.name}, can you confirm the stock and price for `,
-      "नमस्ते, क्या आप इसकी उपलब्धता और कीमत बता सकते हैं — ",
-    ) +
-    p.name +
-    "?";
+  const message = t(
+    `Hello ${shop.name}, can you confirm the stock and price for ${p.name}?`,
+    `नमस्ते, क्या आप इसकी उपलब्धता और कीमत बता सकते हैं — ${p.name}?`,
+    `नमस्कार ${shop.name}, ${p.name} उपलब्ध आहे का? त्याची किंमत सांगाल का?`,
+  );
   return (
     <dialog
       className="product-details"
@@ -172,7 +94,7 @@ export function ProductDetails({
           />
           <button
             className="close"
-            aria-label={t("Close", "बंद करें")}
+            aria-label={t("Close", "बंद करें", "बंद करा")}
             onClick={dismiss}
           >
             <X size={18} />
@@ -185,24 +107,26 @@ export function ProductDetails({
         </h3>
         <ul className="lines">
           <li>
-            {t("Price per pack", "प्रति पैक कीमत")}
+            {t("Price per pack", "प्रति पैक कीमत", "प्रति पॅक किंमत")}
             <strong>{price(p.price)}</strong>
           </li>
           {p.form && (
             <li>
-              {t("Form", "प्रकार")}
-              <strong>{p.form}</strong>
+              {t("Form", "प्रकार", "प्रकार")}
+              <strong>
+                {lang === "mr" ? (marathiForms[p.form] ?? p.form) : p.form}
+              </strong>
             </li>
           )}
           {p.strength && (
             <li>
-              {t("Strength", "मात्रा")}
+              {t("Strength", "मात्रा", "औषधाची क्षमता")}
               <strong>{p.strength}</strong>
             </li>
           )}
           {p.pack && (
             <li>
-              {t("Pack size", "पैक का आकार")}
+              {t("Pack size", "पैक का आकार", "पॅकचे प्रमाण")}
               <strong>{p.pack}</strong>
             </li>
           )}
@@ -212,24 +136,28 @@ export function ProductDetails({
             ? t(
                 "Bring your prescription. Our pharmacist will check it at the counter.",
                 "अपना पर्चा साथ लाएँ। फ़ार्मासिस्ट काउंटर पर इसकी जाँच करेंगे।",
+                "डॉक्टरांची चिठ्ठी सोबत आणा. आमचे फार्मासिस्ट ती काउंटरवर तपासतील.",
               )
             : p.ask
               ? t(
                   "Ask the pharmacist if you need a prescription for this product.",
                   "फ़ार्मासिस्ट से पूछें कि इस उत्पाद के लिए पर्चा ज़रूरी है या नहीं।",
+                  "या उत्पादनासाठी डॉक्टरांची चिठ्ठी लागते का हे फार्मासिस्टना विचारा.",
                 )
               : t(
                   "Available to buy at the shop. Please confirm stock before visiting.",
                   "दुकान पर खरीदें। आने से पहले स्टॉक की पुष्टि करें।",
+                  "हे उत्पादन दुकानात खरेदी करता येते. येण्यापूर्वी साठा असल्याची खात्री करा.",
                 )}
         </div>
         <Action href={whatsapp(message)}>
-          {t("Ask on WhatsApp", "WhatsApp पर पूछें")}
+          {t("Ask on WhatsApp", "WhatsApp पर पूछें", "WhatsApp वर विचारा")}
         </Action>
         <small>
           {t(
             "Your message opens in WhatsApp for you to review and send.",
             "WhatsApp में संदेश जाँचकर आप खुद भेज सकते हैं।",
+            "WhatsApp मध्ये संदेश उघडेल. तो तपासून मग पाठवा.",
           )}
         </small>
       </div>

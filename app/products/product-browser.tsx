@@ -1,130 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import {
-  ChevronRight,
-  Package,
-  Search,
-  SlidersHorizontal,
-  X,
-} from "lucide-react";
-import {
-  categories,
-  hindiCategory,
-  price,
-  products,
-  whatsapp,
-  type Product,
-} from "../_data/shop";
-import { Arrow, useSite } from "../_components/shared";
+import { ChevronRight, Search, SlidersHorizontal, X } from "lucide-react";
+import { categories, price, products } from "../_data/catalogue";
+import { ProductCard } from "../_components/product-card";
+import { Arrow } from "../_components/shared";
+import { useSite } from "../_components/site-context";
+import { findProducts, type Filters } from "./search";
 
-type Filters = {
-  cat: string;
-  q: string;
-  max: string;
-  rx: string;
-  sort: string;
-};
 const empty: Filters = { cat: "", q: "", max: "", rx: "", sort: "" };
 const batch = 24;
 const limits = [100, 250, 500, 1000];
 
-function normalize(value: string) {
-  return value
-    .toLowerCase()
-    .replace(/[^\p{L}\p{M}\d]+/gu, " ")
-    .trim();
-}
-
-const index = products.map((product) => ({
-  product,
-  name: normalize(product.name),
-  text: normalize(
-    [
-      product.name,
-      product.cat,
-      hindiCategory(product.cat),
-      product.form,
-      product.strength,
-      product.pack,
-    ].join(" "),
-  ),
-}));
-
-function findProducts({ cat, q, max, rx, sort }: Filters) {
-  const terms = normalize(q).split(/\s+/).filter(Boolean);
-  const hits = index.filter(
-    ({ product: p, text }) =>
-      (!cat || cat === p.slug) &&
-      (!max || p.price <= Number(max)) &&
-      (rx !== "yes" || p.rx) &&
-      (rx !== "no" || (!p.rx && !p.ask)) &&
-      terms.every((word) => text.includes(word)),
-  );
-  const rank = (p: Product) => (p.rx ? 2 : p.ask ? 1 : 0);
-  const score = (name: string) =>
-    terms.reduce(
-      (s, w) =>
-        s +
-        (name.startsWith(w)
-          ? 3
-          : name.includes(" " + w)
-            ? 2
-            : name.includes(w)
-              ? 1
-              : 0),
-      0,
-    );
-  if (sort === "low") hits.sort((a, b) => a.product.price - b.product.price);
-  else if (sort === "high")
-    hits.sort((a, b) => b.product.price - a.product.price);
-  else if (sort === "name")
-    hits.sort((a, b) => a.name.localeCompare(b.name, "en"));
-  else if (terms.length) hits.sort((a, b) => score(b.name) - score(a.name));
-  else if (!cat) hits.sort((a, b) => rank(a.product) - rank(b.product));
-  return hits;
-}
-
-function ProductCard({ product: p }: { product: Product }) {
-  const { t, category, inspect } = useSite();
-  return (
-    <article className="specialty">
-      <div className="frame">
-        {p.img ? (
-          <img src={p.img} alt="" loading="lazy" decoding="async" />
-        ) : (
-          <div className="no-photo">
-            <Package size={42} />
-            {t("Photo unavailable", "फ़ोटो उपलब्ध नहीं है")}
-          </div>
-        )}
-        {p.rx && (
-          <span className="rx-label">{t("Prescription", "पर्चा ज़रूरी")}</span>
-        )}
-      </div>
-      <div className="card-body">
-        <small>
-          {category(p.slug)}
-          {p.ask &&
-            !p.rx &&
-            t(" · Ask the pharmacist", " · फ़ार्मासिस्ट से पूछें")}
-        </small>
-        <h3 lang="en">{p.name}</h3>
-        <button
-          className="card-bottom"
-          aria-label={p.name + " " + price(p.price)}
-          onClick={() => inspect(p)}
-        >
-          <strong>{price(p.price)}</strong>
-          <Arrow />
-        </button>
-      </div>
-    </article>
-  );
-}
-
 export function ProductBrowser({ initial }: { initial: Filters }) {
-  const { t, hindi, home, category } = useSite();
+  const { t, lang, whatsapp, home, category } = useSite();
   const [filters, setFilters] = useState<Filters>(() => ({
     ...initial,
     cat: categories.some((c) => c.slug === initial.cat) ? initial.cat : "",
@@ -136,15 +25,15 @@ export function ProductBrowser({ initial }: { initial: Filters }) {
   const [expanded, setExpanded] = useState(false);
   const { cat, q, max, rx, sort } = filters;
   const results = findProducts(filters);
-  const all = t("All products", "सभी उत्पाद");
+  const all = t("All products", "सभी उत्पाद", "सर्व उत्पादने");
   const active = [cat, max, rx].filter(Boolean).length;
-  const clearText = t("Clear filters", "फ़िल्टर हटाएँ");
+  const clearText = t("Clear filters", "फ़िल्टर हटाएँ", "फिल्टर काढा");
   function update(changes: Partial<Filters>, jump = false) {
     const next = { ...filters, ...changes };
     setFilters(next);
     setCount(batch);
     const params = new URLSearchParams();
-    if (hindi) params.set("lang", "hi");
+    if (lang !== "en") params.set("lang", lang);
     for (const [key, value] of Object.entries(next))
       if (value) params.set(key, value);
     history.replaceState(
@@ -160,10 +49,10 @@ export function ProductBrowser({ initial }: { initial: Filters }) {
       <div className="product-intro dark">
         <div className="wrap">
           <div>
-            <nav aria-label={t("Breadcrumb", "नेविगेशन")}>
-              <a href={home}>{t("Home", "होम")}</a>
+            <nav aria-label={t("Breadcrumb", "नेविगेशन", "पृष्ठाचा मार्ग")}>
+              <a href={home}>{t("Home", "होम", "मुख्यपृष्ठ")}</a>
               <ChevronRight size={14} />
-              {t("Products", "उत्पाद")}
+              {t("Products", "उत्पाद", "उत्पादने")}
             </nav>
             <h1>{cat ? category(cat) : all}</h1>
           </div>
@@ -176,8 +65,9 @@ export function ProductBrowser({ initial }: { initial: Filters }) {
               placeholder={t(
                 "Search products or brands",
                 "उत्पाद या ब्रांड खोजें",
+                "उत्पादने किंवा ब्रँड शोधा",
               )}
-              aria-label={t("Search products", "उत्पाद खोजें")}
+              aria-label={t("Search products", "उत्पाद खोजें", "उत्पादने शोधा")}
             />
           </label>
         </div>
@@ -186,7 +76,11 @@ export function ProductBrowser({ initial }: { initial: Filters }) {
         <aside className="filters">
           <h2>
             <SlidersHorizontal size={19} />
-            {t("Categories and filters", "श्रेणियाँ और फ़िल्टर")}
+            {t(
+              "Categories and filters",
+              "श्रेणियाँ और फ़िल्टर",
+              "प्रकार आणि फिल्टर",
+            )}
           </h2>
           <button
             className="mobile-filters"
@@ -195,7 +89,7 @@ export function ProductBrowser({ initial }: { initial: Filters }) {
             onClick={() => setExpanded(!expanded)}
           >
             {expanded ? <X size={18} /> : <SlidersHorizontal size={18} />}
-            {t("Filters", "फ़िल्टर")}
+            {t("Filters", "फ़िल्टर", "फिल्टर")}
             {active ? " (" + active + ")" : ""}
           </button>
           <div
@@ -204,7 +98,7 @@ export function ProductBrowser({ initial }: { initial: Filters }) {
           >
             <div className="filter-fields">
               <label className="category-picker">
-                {t("Category", "श्रेणी")}
+                {t("Category", "श्रेणी", "प्रकार")}
                 <select
                   value={cat}
                   onChange={(e) => update({ cat: e.target.value })}
@@ -220,31 +114,43 @@ export function ProductBrowser({ initial }: { initial: Filters }) {
                 </select>
               </label>
               <label>
-                {t("Price", "कीमत")}
+                {t("Price", "कीमत", "किंमत")}
                 <select
                   value={max}
                   onChange={(e) => update({ max: e.target.value }, true)}
                 >
-                  <option value="">{t("Any price", "सभी कीमतें")}</option>
+                  <option value="">
+                    {t("Any price", "सभी कीमतें", "कोणतीही किंमत")}
+                  </option>
                   {limits.map((value) => (
                     <option key={value} value={value}>
-                      {t("Up to " + price(value), price(value) + " तक")}
+                      {t(
+                        "Up to " + price(value),
+                        price(value) + " तक",
+                        `${price(value)} पर्यंत`,
+                      )}
                     </option>
                   ))}
                 </select>
               </label>
               <label>
-                {t("Prescription", "पर्चा")}
+                {t("Prescription", "पर्चा", "डॉक्टरांची चिठ्ठी")}
                 <select
                   value={rx}
                   onChange={(e) => update({ rx: e.target.value }, true)}
                 >
-                  <option value="">{t("Show all", "सभी दिखाएँ")}</option>
+                  <option value="">
+                    {t("Show all", "सभी दिखाएँ", "सर्व दाखवा")}
+                  </option>
                   <option value="yes">
-                    {t("Prescription required", "पर्चा ज़रूरी")}
+                    {t(
+                      "Prescription required",
+                      "पर्चा ज़रूरी",
+                      "डॉक्टरांची चिठ्ठी आवश्यक",
+                    )}
                   </option>
                   <option value="no">
-                    {t("No prescription", "बिना पर्चे के")}
+                    {t("No prescription", "बिना पर्चे के", "चिठ्ठीची गरज नाही")}
                   </option>
                 </select>
               </label>
@@ -271,28 +177,42 @@ export function ProductBrowser({ initial }: { initial: Filters }) {
         </aside>
         <section
           className="results"
-          aria-label={t("Product results", "उत्पाद परिणाम")}
+          aria-label={t("Product results", "उत्पाद परिणाम", "शोधाचे निकाल")}
         >
           <div className="results-bar">
             <p role="status">
               {results.length}{" "}
-              {t(results.length === 1 ? "product" : "products", "उत्पाद")}
+              {t(
+                results.length === 1 ? "product" : "products",
+                "उत्पाद",
+                results.length === 1 ? "उत्पादन" : "उत्पादने",
+              )}
             </p>
             <label>
-              <span>{t("Sort by", "क्रम")}</span>
+              <span>{t("Sort by", "क्रम", "क्रमवारी")}</span>
               <select
-                aria-label={t("Sort by", "क्रम")}
+                aria-label={t("Sort by", "क्रम", "क्रमवारी")}
                 value={sort}
                 onChange={(e) => update({ sort: e.target.value })}
               >
-                <option value="">{t("Default", "सामान्य")}</option>
+                <option value="">{t("Default", "सामान्य", "मूळ क्रम")}</option>
                 <option value="low">
-                  {t("Price: low to high", "कम कीमत पहले")}
+                  {t(
+                    "Price: low to high",
+                    "कम कीमत पहले",
+                    "किंमत कमी ते जास्त",
+                  )}
                 </option>
                 <option value="high">
-                  {t("Price: high to low", "अधिक कीमत पहले")}
+                  {t(
+                    "Price: high to low",
+                    "अधिक कीमत पहले",
+                    "किंमत जास्त ते कमी",
+                  )}
                 </option>
-                <option value="name">{t("Name A–Z", "नाम A–Z")}</option>
+                <option value="name">
+                  {t("Name A–Z", "नाम A–Z", "नाव A–Z")}
+                </option>
               </select>
             </label>
           </div>
@@ -304,11 +224,18 @@ export function ProductBrowser({ initial }: { initial: Filters }) {
             </div>
           ) : (
             <div className="empty-results">
-              <h2>{t("No products match", "कोई उत्पाद नहीं मिला")}</h2>
+              <h2>
+                {t(
+                  "No products match",
+                  "कोई उत्पाद नहीं मिला",
+                  "उत्पादने सापडली नाहीत",
+                )}
+              </h2>
               <p>
                 {t(
                   "Try a shorter name or ask us to check the shelf.",
                   "छोटा नाम खोजें या दुकान पर उपलब्धता पूछें।",
+                  "नावाचा काही भाग लिहून पहा किंवा उपलब्धतेबद्दल आम्हाला विचारा.",
                 )}
               </p>
               <button className="text-link" onClick={() => update(empty)}>
@@ -320,7 +247,11 @@ export function ProductBrowser({ initial }: { initial: Filters }) {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {t("Ask on WhatsApp", "WhatsApp पर पूछें")}
+                {t(
+                  "Ask on WhatsApp",
+                  "WhatsApp पर पूछें",
+                  "WhatsApp वर विचारा",
+                )}
               </a>
             </div>
           )}
@@ -329,8 +260,8 @@ export function ProductBrowser({ initial }: { initial: Filters }) {
               className="action more-products"
               onClick={() => setCount(count + batch)}
             >
-              {t("Show more", "और देखें")} ({results.length - count}{" "}
-              {t("left", "बाकी")})<Arrow />
+              {t("Show more", "और देखें", "आणखी दाखवा")} (
+              {results.length - count} {t("left", "बाकी", "उर्वरित")})<Arrow />
             </button>
           )}
         </section>

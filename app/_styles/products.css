@@ -30,7 +30,7 @@
     sans-serif;
   letter-spacing: -0.04em;
 }
-.product-intro h1:lang(hi) {
+.product-intro h1:is(:lang(hi), :lang(mr)) {
   letter-spacing: normal;
 }
 .product-search {

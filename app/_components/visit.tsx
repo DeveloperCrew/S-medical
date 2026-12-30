@@ -1,19 +1,22 @@
 import { Clock3, MapPin, MessageCircle, Plus } from "lucide-react";
-import { shop, shortcuts, whatsapp } from "../_data/shop";
-import { Action, Brand, Heading, Photo, Status, useSite } from "./shared";
+import { shop } from "../_data/shop";
+import { Action, Heading, Photo, Status } from "./shared";
+
+import { useSite } from "./site-context";
 
 export function Location() {
-  const { t } = useSite();
+  const { t, whatsapp } = useSite();
   return (
     <section id="visit" className="wrap location">
       <Heading
-        label={t("Visit us", "संपर्क")}
-        title={t("Visit the pharmacy", "फ़ार्मेसी आएँ")}
+        label={t("Visit us", "संपर्क", "भेट द्या")}
+        title={t("Visit the pharmacy", "फ़ार्मेसी आएँ", "औषधालयाला भेट द्या")}
       >
         <p>
           {t(
             "We’re in Aliganj, Lucknow. Message us for the exact shop location before you set out.",
             "हम अलीगंज, लखनऊ में हैं। आने से पहले दुकान का सही पता संदेश भेजकर पूछें।",
+            "आमचे दुकान लखनौमधील अलीगंज येथे आहे. निघण्यापूर्वी नेमका पत्ता जाणून घेण्यासाठी आम्हाला संदेश पाठवा.",
           )}
         </p>
       </Heading>
@@ -25,12 +28,22 @@ export function Location() {
           rel="noopener noreferrer"
         >
           <span>
-            {t("Aliganj", "अलीगंज")}
-            <small>{t("Lucknow, Uttar Pradesh", "लखनऊ, उत्तर प्रदेश")}</small>
+            {t("Aliganj", "अलीगंज", "अलीगंज")}
+            <small>
+              {t(
+                "Lucknow, Uttar Pradesh",
+                "लखनऊ, उत्तर प्रदेश",
+                "लखनौ, उत्तर प्रदेश",
+              )}
+            </small>
           </span>
           <span>
             <MapPin size={14} />
-            {t("View area on Maps", "नक्शे पर इलाका देखें")}
+            {t(
+              "View area on Maps",
+              "नक्शे पर इलाका देखें",
+              "नकाशावर परिसर पहा",
+            )}
           </span>
         </a>
         <div className="address">
@@ -44,14 +57,16 @@ export function Location() {
               {t(
                 "Monday to Saturday, 9 am to 10 pm",
                 "सोमवार से शनिवार, सुबह 9 से रात 10 बजे तक",
+                "सोमवार ते शनिवार, सकाळी 9 ते रात्री 10",
               )}
               <br />
-              {t("Sunday closed", "रविवार को बंद")}
+              {t("Sunday closed", "रविवार को बंद", "रविवारी बंद")}
             </span>
           </p>
           <p>
             <MessageCircle size={18} />
-            WhatsApp +91 89288 84804
+            WhatsApp +
+            {shop.whatsapp.replace(/^(\d{2})(\d{5})(\d{5})$/, "$1 $2 $3")}
           </p>
           <div>
             <Action
@@ -59,10 +74,11 @@ export function Location() {
                 t(
                   "Hello, can you share the exact shop location?",
                   "कृपया दुकान का सही पता भेजें।",
+                  "नमस्कार, दुकानाचा नेमका पत्ता सांगाल का?",
                 ),
               )}
             >
-              {t("Ask for directions", "रास्ता पूछें")}
+              {t("Ask for directions", "रास्ता पूछें", "रस्ता विचारा")}
             </Action>
           </div>
         </div>
@@ -72,44 +88,66 @@ export function Location() {
 }
 
 export function Questions() {
-  const { t } = useSite();
+  const { t, whatsapp } = useSite();
   const questions = [
     [
-      t("Do I need a prescription?", "क्या पर्चा ज़रूरी है?"),
+      t(
+        "Do I need a prescription?",
+        "क्या पर्चा ज़रूरी है?",
+        "मला डॉक्टरांची चिठ्ठी लागेल का?",
+      ),
       t(
         "For products marked “Prescription required”, yes. Bring it with you to the shop. Everyday items such as baby care, toothpaste and sanitary products do not need one.",
         "‘पर्चा ज़रूरी’ वाले उत्पादों के लिए पर्चा साथ लाएँ। शिशु देखभाल के सामान, टूथपेस्ट और सैनिटरी उत्पादों के लिए पर्चा नहीं चाहिए।",
+        "‘डॉक्टरांची चिठ्ठी आवश्यक’ अशी खूण असलेल्या उत्पादनांसाठी चिठ्ठी सोबत आणा. बाळाच्या काळजीसाठी लागणाऱ्या वस्तू, टूथपेस्ट आणि स्वच्छतेच्या वस्तूंसाठी ती लागत नाही.",
       ),
     ],
     [
-      t("Can I buy on this website?", "क्या मैं वेबसाइट से खरीद सकता हूँ?"),
+      t(
+        "Can I buy on this website?",
+        "क्या मैं वेबसाइट से खरीद सकता हूँ?",
+        "या वेबसाइटवर खरेदी करता येते का?",
+      ),
       t(
         "No. The website shows our products and prices. You buy at the shop.",
         "नहीं। वेबसाइट पर उत्पाद और कीमतें देखें और दुकान पर खरीदें।",
+        "नाही. वेबसाइटवर उत्पादने आणि त्यांच्या किमती पाहता येतात. खरेदी दुकानात करता येते.",
       ),
     ],
     [
       t(
         "What if a medicine is not listed?",
         "दवा सूची में नहीं है तो क्या करें?",
+        "औषध यादीत दिसत नसेल तर काय करावे?",
       ),
       t(
         "We may have more products on the shelf. Message us with the name and we’ll check.",
         "दवा का नाम संदेश में भेजें। हम दुकान पर देख कर बताएँगे।",
+        "दुकानात आणखी उत्पादने असू शकतात. औषधाचे नाव पाठवा, आम्ही तपासून सांगू.",
       ),
     ],
     [
-      t("Can I return a product?", "क्या मैं सामान लौटा सकता हूँ?"),
+      t(
+        "Can I return a product?",
+        "क्या मैं सामान लौटा सकता हूँ?",
+        "उत्पादन परत करता येते का?",
+      ),
       t(
         "If something is wrong, damaged or expired, contact the shop as soon as possible to discuss a return.",
         "गलत, खराब या एक्सपायर उत्पाद के लिए जल्द से जल्द दुकान से संपर्क करें।",
+        "चुकीचे, खराब किंवा मुदत संपलेले उत्पादन मिळाल्यास ते परत करण्याबाबत लवकरात लवकर दुकानाशी संपर्क साधा.",
       ),
     ],
     [
-      t("How is my message used?", "मेरे संदेश का उपयोग कैसे होगा?"),
+      t(
+        "How is my message used?",
+        "मेरे संदेश का उपयोग कैसे होगा?",
+        "माझा संदेश कशासाठी वापरला जातो?",
+      ),
       t(
         "We only use your message to reply to your enquiry. WhatsApp opens separately and you choose whether to send the message.",
         "आपके संदेश का उपयोग केवल जवाब देने के लिए होता है। WhatsApp अलग से खुलेगा और आप खुद संदेश भेजने का निर्णय लेंगे।",
+        "तुमच्या चौकशीला उत्तर देण्यासाठीच आम्ही संदेश वापरतो. WhatsApp वेगळे उघडते आणि संदेश पाठवायचा की नाही हे तुम्ही ठरवता.",
       ),
     ],
   ];
@@ -117,17 +155,28 @@ export function Questions() {
     <section className="wrap space faq" id="faq">
       <div>
         <Heading
-          label={t("FAQs", "सवाल")}
-          title={t("Common questions", "आम सवाल")}
+          label={t("FAQs", "सवाल", "प्रश्नोत्तरे")}
+          title={t(
+            "Common questions",
+            "आम सवाल",
+            "नेहमी विचारले जाणारे प्रश्न",
+          )}
         />
         <div className="contact-card">
           <Photo name="frontdesk" />
           <div>
-            <h3>{t("Still have a question?", "कुछ और पूछना है?")}</h3>
+            <h3>
+              {t(
+                "Still have a question?",
+                "कुछ और पूछना है?",
+                "आणखी काही विचारायचे आहे का?",
+              )}
+            </h3>
             <p>
               {t(
                 "Ask us about a product or price before you visit.",
                 "आने से पहले उत्पाद या कीमत के बारे में पूछें।",
+                "भेट देण्यापूर्वी उत्पादनाबद्दल किंवा किमतीबद्दल आम्हाला विचारा.",
               )}
             </p>
             <Action href={whatsapp()}>WhatsApp</Action>
@@ -159,17 +208,21 @@ export function Licence() {
         <div className="message">
           <Photo name="closing" />
           <div>
-            <span className="eyebrow">{t("Licences", "लाइसेंस")}</span>
+            <span className="eyebrow">
+              {t("Licences", "लाइसेंस", "परवाने")}
+            </span>
             <h2>
               {t(
                 "Pharmacy licences and registration",
                 "फ़ार्मेसी के लाइसेंस और पंजीकरण",
+                "औषधालयाचे परवाने आणि नोंदणी",
               )}
             </h2>
             <p>
               {t(
                 "Ask at the counter to see the shop’s current certificates and pharmacist registration.",
                 "मौजूदा प्रमाणपत्र और फ़ार्मासिस्ट का पंजीकरण देखने के लिए काउंटर पर पूछें।",
+                "दुकानाची सध्याची प्रमाणपत्रे आणि फार्मासिस्टची नोंदणी पाहण्यासाठी काउंटरवर विचारा.",
               )}
             </p>
           </div>
@@ -180,23 +233,44 @@ export function Licence() {
           </div>
           <dl>
             <div>
-              <dt>{t("Retail drug licences", "खुदरा दवा लाइसेंस")}</dt>
-              <dd>{t("Form 20 and Form 21", "फ़ॉर्म 20 और फ़ॉर्म 21")}</dd>
+              <dt>
+                {t(
+                  "Retail drug licences",
+                  "खुदरा दवा लाइसेंस",
+                  "किरकोळ औषध विक्री परवाने",
+                )}
+              </dt>
+              <dd>
+                {t(
+                  "Form 20 and Form 21",
+                  "फ़ॉर्म 20 और फ़ॉर्म 21",
+                  "नमुना 20 आणि नमुना 21",
+                )}
+              </dd>
             </div>
             <div>
-              <dt>{t("Tax registration", "कर पंजीकरण")}</dt>
+              <dt>{t("Tax registration", "कर पंजीकरण", "कर नोंदणी")}</dt>
               <dd>GST</dd>
             </div>
             <div>
-              <dt>{t("Food registration", "खाद्य पंजीकरण")}</dt>
+              <dt>
+                {t("Food registration", "खाद्य पंजीकरण", "अन्न व्यवसाय नोंदणी")}
+              </dt>
               <dd>FSSAI</dd>
             </div>
             <div>
-              <dt>{t("Pharmacist registration", "फ़ार्मासिस्ट का पंजीकरण")}</dt>
+              <dt>
+                {t(
+                  "Pharmacist registration",
+                  "फ़ार्मासिस्ट का पंजीकरण",
+                  "फार्मासिस्ट नोंदणी",
+                )}
+              </dt>
               <dd>
                 {t(
                   "Uttar Pradesh Pharmacy Council",
                   "उत्तर प्रदेश फ़ार्मेसी काउंसिल",
+                  "उत्तर प्रदेश फार्मसी परिषद",
                 )}
               </dd>
             </div>
@@ -205,76 +279,11 @@ export function Licence() {
             {t(
               "Contact the shop for registration numbers and validity dates.",
               "पंजीकरण संख्या और वैधता की तारीखों के लिए दुकान से संपर्क करें।",
+              "नोंदणी क्रमांक आणि वैधतेच्या तारखांसाठी दुकानाशी संपर्क साधा.",
             )}
           </small>
         </div>
       </div>
     </section>
-  );
-}
-
-export function Footer() {
-  const { t, productsUrl, category, home } = useSite();
-  return (
-    <footer className="dark">
-      <div className="wrap">
-        <div className="foot-grid">
-          <div>
-            <Brand />
-            <p>
-              {t(
-                "Your neighbourhood chemist in Lucknow",
-                "लखनऊ में आपके पड़ोस की फ़ार्मेसी",
-              )}
-            </p>
-          </div>
-          <div>
-            <small>{t("Products", "उत्पाद")}</small>
-            {shortcuts.map((slug) => (
-              <a key={slug} href={productsUrl(slug)}>
-                {category(slug)}
-              </a>
-            ))}
-            <a href={productsUrl()}>{t("All products", "सभी उत्पाद")}</a>
-          </div>
-          <div>
-            <small>{shop.name}</small>
-            <a href={home + "#about"}>{t("About us", "हमारे बारे में")}</a>
-            <a href={home + "#steps"}>{t("How it works", "कैसे खरीदें")}</a>
-            <a href={home + "#licence"}>{t("Licences", "लाइसेंस")}</a>
-            <a href={home + "#faq"}>{t("Questions", "सवाल")}</a>
-          </div>
-          <div>
-            <small>{t("Contact", "संपर्क")}</small>
-            <a href={home + "#visit"}>
-              <MapPin />
-              {t("Aliganj, Lucknow", "अलीगंज, लखनऊ")}
-            </a>
-            <a href={home + "#visit"}>
-              <Clock3 />
-              <Status />
-            </a>
-            <a href={whatsapp()} target="_blank" rel="noopener noreferrer">
-              <MessageCircle />
-              WhatsApp
-            </a>
-            <a href={home + "#scan"}>
-              {t("WhatsApp QR code", "WhatsApp क्यूआर कोड")}
-            </a>
-            <a href="#top">{t("Back to top", "ऊपर जाएँ")}</a>
-          </div>
-        </div>
-        <div className="fine">
-          <span>© 2027 {shop.name}.</span>
-          <span>
-            {t("designed and developed by", "डिज़ाइन और विकास –")}{" "}
-            <a href="https://www.sozoq.in/">SOZOQ</a>.
-          </span>
-        </div>
-      </div>
-      <div className="wordmark" aria-hidden="true">
-        {shop.name}
-      </div>
-    </footer>
   );
 }

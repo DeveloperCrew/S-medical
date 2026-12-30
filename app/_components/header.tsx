@@ -8,12 +8,14 @@ import {
   Menu,
   X,
 } from "lucide-react";
-import { shortcuts, whatsapp } from "../_data/shop";
-import { Action, Brand, useSite } from "./shared";
-import { HeroProducts } from "./hero-products";
+import { shortcuts } from "../_data/catalogue";
+import { languages } from "../_data/languages";
+import { Action, Brand } from "./shared";
+import { useSite } from "./site-context";
 
 export function Header() {
-  const { t, hindi, productsUrl, category, home, isCatalogue } = useSite();
+  const { t, lang, whatsapp, productsUrl, category, home, isCatalogue } =
+    useSite();
   const params = useSearchParams();
   function languageLink(language: string) {
     const next = new URLSearchParams(params.toString());
@@ -62,7 +64,8 @@ export function Header() {
             target="_blank"
             onClick={close}
           >
-            {t("Ask on WhatsApp", "WhatsApp पर पूछें")} <ArrowRight size={18} />
+            {t("Ask on WhatsApp", "WhatsApp पर पूछें", "WhatsApp वर विचारा")}{" "}
+            <ArrowRight size={18} />
           </a>
           <div className="dropdown">
             <div className="nav-treatment">
@@ -71,10 +74,14 @@ export function Header() {
                 aria-current={isCatalogue ? "page" : undefined}
                 onClick={close}
               >
-                {t("Products", "उत्पाद")}
+                {t("Products", "उत्पाद", "उत्पादने")}
               </a>
               <button
-                aria-label={t("Product categories", "उत्पाद श्रेणियाँ")}
+                aria-label={t(
+                  "Product categories",
+                  "उत्पाद श्रेणियाँ",
+                  "उत्पादनांचे प्रकार",
+                )}
                 aria-expanded={dropdown}
                 onClick={() => setDropdown(!dropdown)}
               >
@@ -92,19 +99,19 @@ export function Header() {
             )}
           </div>
           <a href={home + "#about"} onClick={close}>
-            {t("About us", "हमारे बारे में")}
+            {t("About us", "हमारे बारे में", "आमच्याबद्दल")}
           </a>
           <a href={home + "#steps"} onClick={close}>
-            {t("How it works", "कैसे खरीदें")}
+            {t("How it works", "कैसे खरीदें", "खरेदी कशी करावी")}
           </a>
           <a href={home + "#visit"} onClick={close}>
-            {t("Visit us", "संपर्क")}
+            {t("Visit us", "संपर्क", "भेट द्या")}
           </a>
           <a className="mobile-only" href={home + "#faq"} onClick={close}>
-            {t("Questions", "सवाल")}
+            {t("Questions", "सवाल", "प्रश्न")}
           </a>
           <a className="mobile-only" href={home + "#licence"} onClick={close}>
-            {t("Licences", "लाइसेंस")}
+            {t("Licences", "लाइसेंस", "परवाने")}
           </a>
         </nav>
         <div className="actions">
@@ -118,25 +125,21 @@ export function Header() {
               }
             }}
           >
-            <summary aria-label={t("Language", "भाषा")}>
+            <summary aria-label={t("Language", "भाषा", "भाषा")}>
               <Languages size={18} />
-              {t("English", "हिन्दी")} <ChevronDown size={12} />
+              {languages[lang]} <ChevronDown size={12} />
             </summary>
             <div className="language-options">
-              <a
-                href={languageLink("en")}
-                lang="en"
-                aria-current={!hindi || undefined}
-              >
-                English {!hindi && <Check size={16} />}
-              </a>
-              <a
-                href={languageLink("hi")}
-                lang="hi"
-                aria-current={hindi || undefined}
-              >
-                हिन्दी {hindi && <Check size={16} />}
-              </a>
+              {Object.entries(languages).map(([code, label]) => (
+                <a
+                  key={code}
+                  href={languageLink(code)}
+                  lang={code}
+                  aria-current={lang === code || undefined}
+                >
+                  {label} {lang === code && <Check size={16} />}
+                </a>
+              ))}
             </div>
           </details>
           <Action href={whatsapp()}>WhatsApp</Action>
@@ -144,7 +147,7 @@ export function Header() {
             className="hamburger"
             aria-expanded={menu}
             aria-controls="navigation"
-            aria-label={t("Menu", "मेन्यू")}
+            aria-label={t("Menu", "मेन्यू", "मेनू")}
             onClick={() => {
               setMenu(!menu);
               setDropdown(false);
@@ -155,39 +158,5 @@ export function Header() {
         </div>
       </div>
     </header>
-  );
-}
-
-export function Hero() {
-  const { t, productsUrl } = useSite();
-  return (
-    <section className="hero">
-      <div className="wrap hero-layout">
-        <div className="hero-content">
-          <h1>
-            {t("See what your local", "अपनी फ़ार्मेसी के")}
-            <br />
-            {t("pharmacy stocks", "उत्पाद देखें")}
-          </h1>
-          <p>
-            {t(
-              "Look up medicines, baby care and everyday essentials before you visit.",
-              "आने से पहले दवाओं, शिशु देखभाल और रोज़मर्रा के सामान की कीमतें देखें।",
-            )}
-          </p>
-          <div className="hero-actions">
-            <a className="view-products" href={productsUrl()}>
-              {t("View products", "उत्पाद देखें")}
-            </a>
-            <a href={whatsapp()} target="_blank" rel="noopener noreferrer">
-              {t("Ask on WhatsApp", "WhatsApp पर पूछें")}
-            </a>
-          </div>
-        </div>
-        <div className="hero-products">
-          <HeroProducts />
-        </div>
-      </div>
-    </section>
   );
 }

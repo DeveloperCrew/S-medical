@@ -96,21 +96,6 @@ dialog::backdrop {
   border-bottom: 1px solid var(--line);
   padding: 12px 0;
 }
-.toast:not(:empty) {
-  position: fixed;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 14px 22px;
-  border-radius: 14px;
-  background: var(--ink);
-  color: white;
-  text-align: center;
-  width: max-content;
-  max-width: 90vw;
-  box-shadow: 0 4px 32px #0002;
-  z-index: 12;
-}
 .sheet-grip {
   display: none;
 }

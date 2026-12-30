@@ -1,6 +1,5 @@
 .message > img,
-.message:after,
-.gallery > img {
+.message:after {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -12,38 +11,17 @@
   grid-template-columns: 1.4fr 1fr;
   gap: var(--gap);
 }
-.gallery,
 .map,
 .address {
   border-radius: 20px;
   overflow: hidden;
 }
-.gallery {
-  position: relative;
-  min-height: 500px;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  justify-content: end;
-}
-.gallery > div {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 20px;
-}
-.gallery > div > span,
 .map span {
   background: white;
   padding: 10px 14px;
   border-radius: 10px;
   font-weight: 500;
   font-size: 15px;
-}
-.location-details {
-  display: grid;
-  gap: var(--gap);
 }
 .map {
   display: flex;
@@ -221,8 +199,7 @@
   --line: #14171a21;
   min-width: 0;
 }
-.licence-heading,
-.licence-status {
+.licence-heading {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -235,14 +212,6 @@
 }
 .licence-heading small {
   margin-bottom: 4px;
-}
-.licence-status {
-  color: #16553f;
-  background: #e5f3ed;
-  padding: 7px 11px;
-  border-radius: 999px;
-  font-size: 14px;
-  font-weight: 500;
 }
 .licence-card dl {
   display: grid;
@@ -374,17 +343,6 @@ footer.dark {
   .location + .faq,
   .closing {
     grid-template-columns: 1fr;
-  }
-  .gallery {
-    min-height: 0;
-    aspect-ratio: 1.16;
-  }
-  .gallery > div {
-    padding: 12px;
-  }
-  .gallery > div > span {
-    font-size: 13px;
-    padding: 8px;
   }
   .address {
     padding: 20px;

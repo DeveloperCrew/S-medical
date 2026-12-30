@@ -1,43 +1,7 @@
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode,
-} from "react";
+import { useState, useEffect, type ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
-import {
-  categories,
-  hindiCategory,
-  openingStatus,
-  shop,
-  type Product,
-} from "../_data/shop";
-
-type Site = {
-  hindi: boolean;
-  isCatalogue: boolean;
-  inspect: (product: Product) => void;
-};
-
-export const SiteContext = createContext<Site | null>(null);
-export function useSite() {
-  const site = useContext(SiteContext)!;
-  const t = (en: string, hi: string) => (site.hindi ? hi : en);
-  function category(slug: string) {
-    const name = categories.find((c) => c.slug === slug)?.name || "";
-    return t(name, hindiCategory(name));
-  }
-
-  const home = site.isCatalogue ? (site.hindi ? "/?lang=hi" : "/") : "";
-  function productsUrl(slug = "") {
-    const params = new URLSearchParams();
-    if (site.hindi) params.set("lang", "hi");
-    if (slug) params.set("cat", slug);
-    return "/products" + (params.size ? "?" + params : "");
-  }
-  return { ...site, t, category, home, productsUrl };
-}
+import { shop, openingStatus } from "../_data/shop";
+import { useSite } from "./site-context";
 
 export function Arrow() {
   return (
@@ -105,12 +69,16 @@ export function Photo({ name }: { name: string }) {
 
 export function Status() {
   const { t } = useSite();
-  const [status, setStatus] = useState(["Shop hours", "दुकान का समय"]);
+  const [status, setStatus] = useState([
+    "Shop hours",
+    "दुकान का समय",
+    "दुकानाची वेळ",
+  ]);
   useEffect(() => {
     const refresh = () => setStatus(openingStatus(new Date()));
     refresh();
     const timer = setInterval(refresh, 30000);
     return () => clearInterval(timer);
   }, []);
-  return <>{t(status[0], status[1])}</>;
+  return <>{t(status[0], status[1], status[2])}</>;
 }

@@ -1,19 +1,18 @@
 import { Pharmacy } from "../_components/pharmacy";
-import { shop } from "../_data/shop";
+import { languageOf } from "../_data/languages";
 import { ProductBrowser } from "./product-browser";
+import { pageMetadata, type PageProps } from "../_data/metadata";
 
-export const metadata = { title: `${shop.name} | Products` };
+export async function generateMetadata({ searchParams }: PageProps) {
+  return pageMetadata((await searchParams).lang, "products");
+}
 
-export default async function ProductsPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
+export default async function ProductsPage({ searchParams }: PageProps) {
   const params = await searchParams;
   const read = (key: string) =>
     typeof params[key] === "string" ? params[key] : "";
   return (
-    <Pharmacy hindi={read("lang") === "hi"}>
+    <Pharmacy isCatalogue lang={languageOf(read("lang"))}>
       <ProductBrowser
         initial={{
           cat: read("cat"),
